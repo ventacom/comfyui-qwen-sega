@@ -1,0 +1,90 @@
+{
+  "1": {
+    "class_type": "Load Diffusion Model",
+    "inputs": {
+      "model_name": "qwen_image.safetensors"
+    }
+  },
+  "2": {
+    "class_type": "CLIP Text Encode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "A spacious modern living room with large windows, natural daylight, Scandinavian furniture, realistic materials, coherent perspective, clean architectural photography."
+    }
+  },
+  "3": {
+    "class_type": "Empty Latent Image",
+    "inputs": {
+      "width": 2048,
+      "height": 2048,
+      "batch_size": 1
+    }
+  },
+  "4": {
+    "class_type": "QwenSEGASettings",
+    "inputs": {
+      "sega_strength": 1.0,
+      "sega_start_percent": 0.0,
+      "sega_end_percent": 1.0,
+      "frequency_mode": "adaptive",
+      "low_freq_weight": 1.0,
+      "high_freq_weight": 1.0,
+      "rope_scale_min": 0.9,
+      "rope_scale_max": 1.2,
+      "debug": false
+    }
+  },
+  "5": {
+    "class_type": "QwenSEGASampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "2",
+        0
+      ],
+      "latent_image": [
+        "3",
+        0
+      ],
+      "seed": 12345,
+      "steps": 30,
+      "cfg": 4.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "sega_settings": [
+        "4",
+        0
+      ],
+      "add_noise": true
+    }
+  },
+  "6": {
+    "class_type": "VAE Decode",
+    "inputs": {
+      "samples": [
+        "5",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "7": {
+    "class_type": "Save Image",
+    "inputs": {
+      "images": [
+        "6",
+        0
+      ],
+      "filename_prefix": "qwen_sega"
+    }
+  }
+}

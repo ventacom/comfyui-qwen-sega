@@ -1,0 +1,11 @@
+{
+  "note": "Use the same prompt, seed, steps, sampler, scheduler, and resolution in two branches: baseline KSampler and QwenSEGASampler. Decode both latents with the same VAE and compare outputs side by side.",
+  "prompt": "A wide panoramic view of a futuristic city at sunrise, coherent skyline, detailed buildings, realistic atmosphere, no duplicated towers.",
+  "seed": 12345,
+  "steps": 30,
+  "cfg": 4.0,
+  "resolution": {
+    "width": 3072,
+    "height": 3072
+  }
+}
